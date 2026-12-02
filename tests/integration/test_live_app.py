@@ -15,9 +15,9 @@ from pathlib import Path
 import pytest
 from conftest import hit, overlay_windows, rect_of
 
-from deep_focus.geometry import spatial_order
-from deep_focus.platform.windows import api, windows
-from deep_focus.platform.windows.system_events import MESSAGE_CLASS
+from dialed.geometry import spatial_order
+from dialed.platform.windows import api, windows
+from dialed.platform.windows.system_events import MESSAGE_CLASS
 
 # Combinations nobody has on a keyboard, so synthetic input cannot collide with anything.
 KEYS = {
@@ -70,7 +70,7 @@ PYTHON = sys._base_executable
 
 def environment(folder: Path) -> dict[str, str]:
     """Scratch configuration folder, with test hotkeys and short transitions."""
-    data = folder / "DeepFocus"
+    data = folder / "Dialed"
     data.mkdir(parents=True, exist_ok=True)
     (data / "config.json").write_text(
         json.dumps(
@@ -92,7 +92,7 @@ def running() -> bool:
 class App:
     def __init__(self, folder: Path):
         if not until(lambda: not running()):
-            pytest.skip("Deep Focus is already running")
+            pytest.skip("Dialed is already running")
         self.process = subprocess.Popen(
             [PYTHON, str(Path(__file__).with_name("hosted_app.py"))],
             stdin=subprocess.PIPE,
@@ -221,12 +221,12 @@ def test_quit_while_active_cleans_up(app, scene):
 
 def test_single_instance(tmp_path):
     if not until(lambda: not running()):
-        pytest.skip("Deep Focus is already running")
-    command, env = [PYTHON, "-m", "deep_focus"], environment(tmp_path)
+        pytest.skip("Dialed is already running")
+    command, env = [PYTHON, "-m", "dialed"], environment(tmp_path)
 
     def settings_open():
         return any(
-            windows.title(h) == "Deep Focus Settings" and api.IsWindowVisible(h)
+            windows.title(h) == "Dialed Settings" and api.IsWindowVisible(h)
             for h in windows.top_level_windows()
         )
 

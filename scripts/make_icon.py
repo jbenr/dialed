@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from PySide6.QtCore import QBuffer, QIODevice  # noqa: E402
 from PySide6.QtGui import QColor, QGuiApplication, QPainter, QPixmap  # noqa: E402
 
-from deep_focus.ui.icons import app_icon  # noqa: E402
+from dialed.ui.icons import app_icon  # noqa: E402
 
 SIZES = (16, 20, 24, 32, 40, 48, 64, 128, 256)
 
@@ -43,7 +43,7 @@ def main() -> None:
         edge = size % 256  # 256 is stored as 0
         header += struct.pack("<BBBBHHII", edge, edge, 0, 0, 1, 32, len(data), offset)
         offset += len(data)
-    target = ROOT / "src" / "deep_focus" / "resources" / "icons" / "deep_focus.ico"
+    target = ROOT / "src" / "dialed" / "resources" / "icons" / "dialed.ico"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(header + b"".join(frames))
     print(target)

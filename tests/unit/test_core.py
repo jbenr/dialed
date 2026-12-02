@@ -2,12 +2,12 @@
 
 import pytest
 
-from deep_focus.core import hotkey_text
-from deep_focus.core.hotkey_text import HotkeyError, parse
-from deep_focus.core.state import FocusState as S
-from deep_focus.core.state import InvalidTransition, StateMachine
-from deep_focus.core.transitions import Animated, ease_in_out, split_dim
-from deep_focus.rendering.quality import LEVELS, QualityGovernor, next_deadline
+from dialed.core import hotkey_text
+from dialed.core.hotkey_text import HotkeyError, parse
+from dialed.core.state import FocusState as S
+from dialed.core.state import InvalidTransition, StateMachine
+from dialed.core.transitions import Animated, ease_in_out, split_dim
+from dialed.rendering.quality import LEVELS, QualityGovernor, next_deadline
 
 
 class TestStateMachine:

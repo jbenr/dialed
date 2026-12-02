@@ -1,7 +1,7 @@
 import pytest
 from test_geometry import DESK, LEFT, MAIN, TALL, monitor
 
-from deep_focus.core.planner import (
+from dialed.core.planner import (
     CORNER_RADIUS,
     Environment,
     LitWindow,
@@ -12,7 +12,7 @@ from deep_focus.core.planner import (
     follow_monitor,
     openings_for,
 )
-from deep_focus.geometry import Rect
+from dialed.geometry import Rect
 
 
 class TestRoles:

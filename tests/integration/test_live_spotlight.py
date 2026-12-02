@@ -7,10 +7,10 @@ import time
 import pytest
 from conftest import hit, overlay_windows, rect_of
 
-from deep_focus.core.planner import Environment, InputPolicy, Role, Tracking
-from deep_focus.core.state import FocusState
-from deep_focus.geometry import spatial_order
-from deep_focus.platform.windows import api, windows
+from dialed.core.planner import Environment, InputPolicy, Role, Tracking
+from dialed.core.state import FocusState
+from dialed.geometry import spatial_order
+from dialed.platform.windows import api, windows
 
 WHITE, GREEN, RED, BLUE = (255, 255, 255), (0, 200, 0), (220, 0, 0), (0, 0, 220)
 
@@ -124,7 +124,7 @@ def test_input_reaches_the_application_and_dimmed_windows(
     enter(focus, foreground, scene.apps[monitor.id], wait_until)
     wait(0.05)
     assert hit(*scene.inside(monitor)) == scene.apps[monitor.id]
-    assert windows.class_name(hit(*scene.back(monitor))) == "DeepFocusTestTarget"
+    assert windows.class_name(hit(*scene.back(monitor))) == "DialedTestTarget"
 
 
 @pytest.mark.monitors(2)
@@ -132,7 +132,7 @@ def test_protected_and_pass_through_policies(focus, config, scene, foreground, w
     monitor, other = scene.order[0], scene.order[1]
     enter(focus, foreground, scene.apps[monitor.id], wait_until)
     wait(0.05)
-    assert windows.class_name(hit(*scene.inside(other))) == "DeepFocusOverlay"
+    assert windows.class_name(hit(*scene.inside(other))) == "DialedOverlay"
     config.focus.ambient_input_policy = InputPolicy.PASS_THROUGH
     focus.apply_config()
     wait(0.3)
@@ -479,8 +479,8 @@ def test_returns_above_always_on_top_windows(
 
 
 def test_lost_overlay_exits_focus_mode(qt, config, scene, foreground, wait, wait_until):
-    from deep_focus.core.focus_manager import FocusManager
-    from deep_focus.overlays.manager import OverlayManager
+    from dialed.core.focus_manager import FocusManager
+    from dialed.overlays.manager import OverlayManager
 
     manager = FocusManager(config, OverlayManager(None))
     errors = []
@@ -498,7 +498,7 @@ def test_monitor_unplugged_and_replugged(
     focus, scene, monitors, foreground, wait, wait_until, screen, monkeypatch
 ):
     """Simulated at the enumeration level; real cables are on the manual checklist."""
-    from deep_focus.core import focus_manager
+    from dialed.core import focus_manager
 
     first, second, third = scene.order
     enter(focus, foreground, scene.apps[first.id], wait_until)
@@ -527,7 +527,7 @@ def test_monitor_unplugged_and_replugged(
 
 
 def test_all_displays_asleep(focus, scene, foreground, wait, wait_until, monkeypatch):
-    from deep_focus.core import focus_manager
+    from dialed.core import focus_manager
 
     enter(focus, foreground, scene.apps[scene.order[0].id], wait_until)
     monkeypatch.setattr(focus_manager, "enumerate_monitors", list)

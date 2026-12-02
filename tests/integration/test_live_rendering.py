@@ -10,14 +10,14 @@ from ctypes import wintypes as w
 import pytest
 from conftest import overlay_windows
 
-from deep_focus.core.focus_manager import FocusManager
-from deep_focus.core.state import FocusState
-from deep_focus.geometry import Rect, spatial_order
-from deep_focus.overlays.manager import OverlayManager
-from deep_focus.rendering import gl
-from deep_focus.rendering.engine import EngineSettings, RenderEngine
-from deep_focus.rendering.offscreen import OffscreenRenderer
-from deep_focus.rendering.registry import BLACK, Registry, parse
+from dialed.core.focus_manager import FocusManager
+from dialed.core.state import FocusState
+from dialed.geometry import Rect, spatial_order
+from dialed.overlays.manager import OverlayManager
+from dialed.rendering import gl
+from dialed.rendering.engine import EngineSettings, RenderEngine
+from dialed.rendering.offscreen import OffscreenRenderer
+from dialed.rendering.registry import BLACK, Registry, parse
 
 
 @pytest.fixture(scope="module")

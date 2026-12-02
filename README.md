@@ -1,4 +1,4 @@
-# Deep Focus
+# Dialed
 
 An immersive, multi-monitor focus environment for Windows.
 
@@ -6,22 +6,22 @@ Press **Ctrl + Alt + F**. Over about a second, everything around the application
 working in fades into darkness, and your other monitors become a slow, dark view into deep
 space. Press it again and the desktop returns exactly as it was.
 
-Deep Focus lives in the system tray. It never moves, resizes, minimizes or closes your
+Dialed lives in the system tray. It never moves, resizes, minimizes or closes your
 windows, never captures the screen, needs no administrator rights, and uses no CPU or GPU
 while focus mode is off.
 
 ## Run it
 
-**Packaged application**: build it once (below), then start `dist\DeepFocus\DeepFocus.exe`.
+**Packaged application**: build it once (below), then start `dist\Dialed\Dialed.exe`.
 
 **From source**: Windows 10 1903 or later (developed on Windows 11), Python 3.12+ and a
 graphics driver with OpenGL 3.3.
 
 ```powershell
-cd deep-focus
+cd dialed
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e .
-.\.venv\Scripts\python.exe -m deep_focus
+.\.venv\Scripts\python.exe -m dialed
 ```
 
 The only runtime dependency is `PySide6-Essentials`. Starting it a second time opens the
@@ -64,7 +64,7 @@ with the window you started in, and leaves focus mode when it closes.
 Pure Black, in six colour palettes, each monitor optionally with its own. Adding one is a
 matter of dropping a file in a folder: see [docs/shader-development.md](docs/shader-development.md).
 
-Settings are stored in `%LOCALAPPDATA%\DeepFocus\config.json`, next to the log.
+Settings are stored in `%LOCALAPPDATA%\Dialed\config.json`, next to the log.
 
 ## Cost
 
@@ -89,7 +89,7 @@ While idle: 0.0% CPU and GPU. Details and caveats are in [docs/testing.md](docs/
 .\scripts\dev.ps1 run                                   # run with debug logging
 .\scripts\dev.ps1 check                                 # lint, format check, unit tests
 .\scripts\dev.ps1 live                                  # tests on the real desktop
-.\scripts\build.ps1                                     # dist\DeepFocus\DeepFocus.exe
+.\scripts\build.ps1                                     # dist\Dialed\Dialed.exe
 ```
 
 - [docs/architecture.md](docs/architecture.md): how it works and why

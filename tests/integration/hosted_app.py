@@ -16,24 +16,24 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 threading.Timer(60, lambda: os._exit(98)).start()  # never strand overlays
 
-from deep_focus.platform.windows.dpi import enable_per_monitor_v2  # noqa: E402
+from dialed.platform.windows.dpi import enable_per_monitor_v2  # noqa: E402
 
 enable_per_monitor_v2()
 
 from PySide6.QtCore import QObject, Signal  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
-from deep_focus.app import DeepFocusApp  # noqa: E402
-from deep_focus.platform.windows import windows  # noqa: E402
+from dialed.app import DialedApp  # noqa: E402
+from dialed.platform.windows import windows  # noqa: E402
 
-if "DEEP_FOCUS_TEST_SPLIT" in os.environ:  # see --split-monitors in conftest.py
+if "DIALED_TEST_SPLIT" in os.environ:  # see --split-monitors in conftest.py
     sys.path.insert(0, str(Path(__file__).parent))
     from conftest import split
 
-    from deep_focus.core import focus_manager
-    from deep_focus.platform.windows.monitors import enumerate_monitors
+    from dialed.core import focus_manager
+    from dialed.platform.windows.monitors import enumerate_monitors
 
-    parts = int(os.environ["DEEP_FOCUS_TEST_SPLIT"])
+    parts = int(os.environ["DIALED_TEST_SPLIT"])
     focus_manager.enumerate_monitors = lambda: split(enumerate_monitors(), parts)
 
 
@@ -44,7 +44,7 @@ class Commands(QObject):
 def main() -> None:
     qt = QApplication([])
     qt.setQuitOnLastWindowClosed(False)
-    app = DeepFocusApp()
+    app = DialedApp()
     app.start(show_settings=False)
     qt.aboutToQuit.connect(app.shutdown)
 

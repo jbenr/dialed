@@ -10,16 +10,16 @@ import pytest
 from conftest import overlay_windows
 from test_live_app import environment, press, running, take_foreground, until
 
-from deep_focus.platform.windows import api, windows
+from dialed.platform.windows import api, windows
 
-EXECUTABLE = Path(__file__).resolve().parents[2] / "dist" / "DeepFocus" / "DeepFocus.exe"
+EXECUTABLE = Path(__file__).resolve().parents[2] / "dist" / "Dialed" / "Dialed.exe"
 
 
 def test_executable(tmp_path, target, monitors):
     if not EXECUTABLE.exists():
         pytest.skip("not built")
     if not until(lambda: not running()):
-        pytest.skip("Deep Focus is already running")
+        pytest.skip("Dialed is already running")
     env = environment(tmp_path)
     del env["PYTHONPATH"]
     env["PATH"] = r"C:\Windows\System32;C:\Windows"  # no Python anywhere in sight
@@ -40,7 +40,7 @@ def test_executable(tmp_path, target, monitors):
         press("emergency_exit")
         assert until(lambda: not overlay_windows())
         assert process.poll() is None
-        log = (tmp_path / "DeepFocus" / "deep_focus.log").read_text(encoding="utf-8")
+        log = (tmp_path / "Dialed" / "dialed.log").read_text(encoding="utf-8")
         assert "OpenGL" in log, "graphics did not initialise"
         assert "ERROR" not in log and "CRITICAL" not in log, log
     finally:

@@ -7,9 +7,9 @@ import pytest
 if sys.platform != "win32":
     pytest.skip("needs Windows", allow_module_level=True)
 
-from deep_focus.geometry import Rect
-from deep_focus.platform.windows import api, windows
-from deep_focus.platform.windows.windows import OWN_PID, WindowInfo, is_related
+from dialed.geometry import Rect
+from dialed.platform.windows import api, windows
+from dialed.platform.windows.windows import OWN_PID, WindowInfo, is_related
 
 CAPTIONED = api.WS_CAPTION
 

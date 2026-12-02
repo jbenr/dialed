@@ -3,9 +3,9 @@ import os
 
 import pytest
 
-from deep_focus.config.models import CONFIG_VERSION, Config, MonitorOverride
-from deep_focus.config.storage import ConfigStore
-from deep_focus.core.planner import Environment, InputPolicy, Tracking
+from dialed.config.models import CONFIG_VERSION, Config, MonitorOverride
+from dialed.config.storage import ConfigStore
+from dialed.core.planner import Environment, InputPolicy, Tracking
 
 
 @pytest.fixture

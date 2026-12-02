@@ -25,21 +25,21 @@ import pytest
 if sys.platform != "win32":
     pytest.skip("live tests need Windows", allow_module_level=True)
 
-from deep_focus.platform.windows.dpi import enable_per_monitor_v2
+from dialed.platform.windows.dpi import enable_per_monitor_v2
 
 enable_per_monitor_v2()
 
 from PySide6.QtCore import QEventLoop, QTimer  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
-from deep_focus.config.models import Config  # noqa: E402
-from deep_focus.core import focus_manager  # noqa: E402
-from deep_focus.core.focus_manager import FocusManager  # noqa: E402
-from deep_focus.geometry import Rect  # noqa: E402
-from deep_focus.overlays.manager import OverlayManager  # noqa: E402
-from deep_focus.platform.windows import api, windows  # noqa: E402
-from deep_focus.platform.windows import monitors as monitors_module  # noqa: E402
-from deep_focus.platform.windows.monitors import enumerate_monitors  # noqa: E402
+from dialed.config.models import Config  # noqa: E402
+from dialed.core import focus_manager  # noqa: E402
+from dialed.core.focus_manager import FocusManager  # noqa: E402
+from dialed.geometry import Rect  # noqa: E402
+from dialed.overlays.manager import OverlayManager  # noqa: E402
+from dialed.platform.windows import api, windows  # noqa: E402
+from dialed.platform.windows import monitors as monitors_module  # noqa: E402
+from dialed.platform.windows.monitors import enumerate_monitors  # noqa: E402
 
 WATCHDOG_SECONDS = 540
 
@@ -84,7 +84,7 @@ def pytest_configure(config):
         globals()["enumerate_monitors"] = simulated
         for module in (monitors_module, focus_manager):
             module.enumerate_monitors = simulated
-        os.environ["DEEP_FOCUS_TEST_SPLIT"] = str(parts)
+        os.environ["DIALED_TEST_SPLIT"] = str(parts)
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -261,11 +261,11 @@ def focus(qt, config):
 
 
 def overlay_windows() -> list[int]:
-    """Visible overlay windows of any Deep Focus process, as the system sees them."""
+    """Visible overlay windows of any Dialed process, as the system sees them."""
     return [
         h
         for h in windows.top_level_windows()
-        if windows.class_name(h) == "DeepFocusOverlay" and api.IsWindowVisible(h)
+        if windows.class_name(h) == "DialedOverlay" and api.IsWindowVisible(h)
     ]
 
 

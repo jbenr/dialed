@@ -1,6 +1,6 @@
 import pytest
 
-from deep_focus.geometry import (
+from dialed.geometry import (
     Monitor,
     Rect,
     largest_overlap,

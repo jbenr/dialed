@@ -1,4 +1,4 @@
-"""Measure what Deep Focus costs on this machine.
+"""Measure what Dialed costs on this machine.
 
     python scripts/benchmark.py                 # the active window's monitor stays active
     python scripts/benchmark.py --worst-case    # animate the largest monitors
@@ -27,17 +27,17 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from deep_focus.platform.windows.dpi import enable_per_monitor_v2
+from dialed.platform.windows.dpi import enable_per_monitor_v2
 
 enable_per_monitor_v2()
 
 from PySide6.QtCore import QEventLoop, QTimer  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
-from deep_focus.app import DeepFocusApp  # noqa: E402
-from deep_focus.config.storage import ConfigStore  # noqa: E402
-from deep_focus.platform.windows import api  # noqa: E402
-from deep_focus.platform.windows.monitors import enumerate_monitors  # noqa: E402
+from dialed.app import DialedApp  # noqa: E402
+from dialed.config.storage import ConfigStore  # noqa: E402
+from dialed.platform.windows import api  # noqa: E402
+from dialed.platform.windows.monitors import enumerate_monitors  # noqa: E402
 
 pdh = ctypes.WinDLL("pdh")
 psapi = ctypes.WinDLL("psapi", use_last_error=True)
@@ -123,7 +123,7 @@ def main() -> int:
     qt = QApplication([])
     qt.setQuitOnLastWindowClosed(False)
     with tempfile.TemporaryDirectory() as folder:
-        app = DeepFocusApp(ConfigStore(Path(folder) / "config.json"))
+        app = DialedApp(ConfigStore(Path(folder) / "config.json"))
         app.config.performance.target_fps = args.fps
         app.config.performance.resolution_scale = args.scale
         app.config.performance.adaptive_quality = False  # measure, do not adapt

@@ -3,7 +3,7 @@ requires = ["setuptools>=75"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "deep-focus"
+name = "dialed"
 description = "An immersive, multi-monitor desktop focus environment for Windows"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -21,16 +21,16 @@ classifiers = [
 dev = ["pytest>=8", "ruff>=0.8", "pyinstaller>=6.11"]
 
 [project.gui-scripts]
-deep-focus = "deep_focus.__main__:main"
+dialed = "dialed.__main__:main"
 
 [tool.setuptools.dynamic]
-version = { attr = "deep_focus.__version__" }
+version = { attr = "dialed.__version__" }
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-deep_focus = ["rendering/shaders/*", "resources/icons/*"]
+dialed = ["rendering/shaders/*", "resources/icons/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests/unit"]
@@ -54,4 +54,4 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"src/deep_focus/platform/windows/api.py" = ["E402"]
+"src/dialed/platform/windows/api.py" = ["E402"]

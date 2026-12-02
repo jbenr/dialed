@@ -8,14 +8,14 @@ import winreg
 import pytest
 from test_live_app import running
 
-from deep_focus.app import DeepFocusApp
-from deep_focus.config.models import Config, MonitorOverride
-from deep_focus.config.storage import ConfigStore
-from deep_focus.core.planner import Environment, Tracking
-from deep_focus.platform.windows import api, startup
-from deep_focus.ui.widgets import Slider
+from dialed.app import DialedApp
+from dialed.config.models import Config, MonitorOverride
+from dialed.config.storage import ConfigStore
+from dialed.core.planner import Environment, Tracking
+from dialed.platform.windows import api, startup
+from dialed.ui.widgets import Slider
 
-SCRATCH_KEY = r"Software\DeepFocusTests"
+SCRATCH_KEY = r"Software\DialedTests"
 
 
 @pytest.fixture(scope="module")
@@ -28,7 +28,7 @@ def module_patch():
 @pytest.fixture(scope="module")
 def app(qt, tmp_path_factory, module_patch):
     if running():
-        pytest.skip("Deep Focus is already running")
+        pytest.skip("Dialed is already running")
     module_patch.setattr(startup, "_RUN_KEY", SCRATCH_KEY)
     winreg.CloseKey(winreg.CreateKey(winreg.HKEY_CURRENT_USER, SCRATCH_KEY))
     store = ConfigStore(tmp_path_factory.mktemp("settings") / "config.json")
@@ -37,7 +37,7 @@ def app(qt, tmp_path_factory, module_patch):
     for index, name in enumerate(vars(defaults.hotkeys)):
         setattr(defaults.hotkeys, name, f"Ctrl+Alt+Shift+F{13 + index}")
     store.save(defaults)
-    application = DeepFocusApp(store)
+    application = DialedApp(store)
     application.start(show_settings=True)
     yield application
     application.shutdown()
@@ -120,8 +120,8 @@ def test_startup_registration(app, window):
     switch.click()
     assert startup.is_enabled()
     with winreg.OpenKey(winreg.HKEY_CURRENT_USER, SCRATCH_KEY) as key:
-        command = winreg.QueryValueEx(key, "DeepFocus")[0]
-    assert command.endswith("-m deep_focus --startup")
+        command = winreg.QueryValueEx(key, "Dialed")[0]
+    assert command.endswith("-m dialed --startup")
     switch.click()
     assert not startup.is_enabled()
 
@@ -157,7 +157,7 @@ def test_hotkey_conflicts_are_reported_and_recoverable(app, window, wait):
     finally:
         api.UnregisterHotKey(None, 55)
     button.recorded.emit(app.config.hotkeys.toggle)
-    assert "another Deep Focus shortcut" in app.hotkeys.errors["next_animation"]
+    assert "another Dialed shortcut" in app.hotkeys.errors["next_animation"]
     button.recorded.emit(original)
     assert app.hotkeys.errors == {} and not row.hint.isVisible()
 

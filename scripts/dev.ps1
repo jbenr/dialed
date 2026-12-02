@@ -26,7 +26,7 @@ try {
     }
     if (-not (Test-Path $venv)) { throw "Run '.\scripts\dev.ps1 setup' first." }
     switch ($Task) {
-        "run" { & $venv -m deep_focus --verbose --settings }
+        "run" { & $venv -m dialed --verbose --settings }
         "check" {
             & $venv -m ruff check .
             if ($LASTEXITCODE) { exit $LASTEXITCODE }

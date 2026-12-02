@@ -1,7 +1,7 @@
 # Writing animations
 
-An animation is one GLSL file. Put it in `%LOCALAPPDATA%\DeepFocus\shaders` (or, to ship
-it, in `src/deep_focus/rendering/shaders`), restart Deep Focus, and it appears in the tray
+An animation is one GLSL file. Put it in `%LOCALAPPDATA%\Dialed\shaders` (or, to ship
+it, in `src/dialed/rendering/shaders`), restart Dialed, and it appears in the tray
 and the settings. Nothing needs to be registered.
 
 ## The smallest animation
@@ -85,8 +85,8 @@ Four floats are stored; negative values are clamped.
 ```
 
 Try `--origin` for other parts of the scene, several `--time` values including very large
-ones, and `--palette graphite`. If it does not compile, Deep Focus shows black instead; the
-compiler message, with line numbers of your file, is in `%LOCALAPPDATA%\DeepFocus\deep_focus.log`.
+ones, and `--palette graphite`. If it does not compile, Dialed shows black instead; the
+compiler message, with line numbers of your file, is in `%LOCALAPPDATA%\Dialed\dialed.log`.
 
 ## House rules
 

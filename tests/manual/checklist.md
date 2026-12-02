@@ -90,7 +90,7 @@ and feels.
    Deep Space, and with Pure Black. Note the GPU clock (`nvidia-smi -q -d CLOCK`); at idle
    clocks percentages are several times higher for the same work.
 3. `nvidia-smi dmon -s pucm` during focus mode: power, clocks and memory.
-4. Frame pacing: PresentMon (`PresentMon.exe -process_name DeepFocus.exe`), 60 s; look at
+4. Frame pacing: PresentMon (`PresentMon.exe -process_name Dialed.exe`), 60 s; look at
    the 99th percentile of the frame interval.
 5. Concurrent load: run a GPU compute job. Compare its throughput with focus mode off and
    on, and check the log for "Render quality is now" messages.

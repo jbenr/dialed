@@ -13,9 +13,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from PySide6.QtGui import QImage
 
-from deep_focus.geometry import Rect
-from deep_focus.rendering.offscreen import OffscreenRenderer
-from deep_focus.rendering.registry import Registry
+from dialed.geometry import Rect
+from dialed.rendering.offscreen import OffscreenRenderer
+from dialed.rendering.registry import Registry
 
 
 def main() -> int:

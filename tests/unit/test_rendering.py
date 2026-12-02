@@ -3,11 +3,11 @@
 import pytest
 from test_geometry import DESK, LEFT, MAIN, TALL
 
-from deep_focus.config.models import PURE_BLACK
-from deep_focus.geometry import virtual_bounds
-from deep_focus.rendering import palettes
-from deep_focus.rendering.registry import BLACK, SHADER_DIR, Registry, parse
-from deep_focus.rendering.uniforms import UNIT, Look, view_for
+from dialed.config.models import PURE_BLACK
+from dialed.geometry import virtual_bounds
+from dialed.rendering import palettes
+from dialed.rendering.registry import BLACK, SHADER_DIR, Registry, parse
+from dialed.rendering.uniforms import UNIT, Look, view_for
 
 SOURCE = "// @name Test One\n// @order 5\nvec3 scene(vec2 p) { return vec3(0.0); }\n"
 

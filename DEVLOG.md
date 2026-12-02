@@ -11,9 +11,10 @@
 | 5 Settings and customization | done; tested through the real controls |
 | 6 Refinement and packaging | executable builds and passes a smoke test; long-run testing outstanding |
 
-The project was specified under the working title "Ethereal" and is called Deep Focus. Two
-names follow from the specification and are kept: the *environment* "Deep Focus" (next to
-Soft Focus and Ambient Only) and the *animation* "Ethereal Waves".
+The project was specified under the working title "Ethereal", was first called Deep
+Focus, and is now called Dialed. Two names follow from the specification and are kept: the
+*environment* "Deep Focus" (next to Soft Focus and Ambient Only) and the *animation*
+"Ethereal Waves".
 
 ## Decisions
 
@@ -52,7 +53,7 @@ Reasons are in [docs/architecture.md](docs/architecture.md).
 - With Dynamic Focus, an always-on-top window of another application that overlaps the
   focused one is bright within the opening. With Locked Focus it is dimmed.
 - A window straddling two monitors is hidden on the ambient one (Deep Focus).
-- After a graphics failure, animations stay off until Deep Focus is restarted.
+- After a graphics failure, animations stay off until Dialed is restarted.
 - New shader files are found at startup only.
 
 ## Outstanding

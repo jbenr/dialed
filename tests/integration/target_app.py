@@ -18,8 +18,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from deep_focus.platform.windows import api
-from deep_focus.platform.windows.dpi import enable_per_monitor_v2
+from dialed.platform.windows import api
+from dialed.platform.windows.dpi import enable_per_monitor_v2
 
 WS_OVERLAPPEDWINDOW = 0x00CF0000
 SW = {"minimize": 6, "maximize": 3, "restore": 9}
@@ -60,7 +60,7 @@ def create(name, x, y, width, height, color, kind="app", owner=None, show=True):
     }
     style, ex = styles[kind]
     hwnd = api.CreateWindowExW(
-        ex, "DeepFocusTestTarget", f"Deep Focus test: {name}", style,
+        ex, "DialedTestTarget", f"Dialed test: {name}", style,
         x, y, width, height, windows.get(owner) if owner else None, None,
         api.GetModuleHandleW(None), None,
     )  # fmt: skip
@@ -125,7 +125,7 @@ def main():
         lpfnWndProc=proc,
         hInstance=api.GetModuleHandleW(None),
         hCursor=api.LoadCursorW(None, api.IDC_ARROW),
-        lpszClassName="DeepFocusTestTarget",
+        lpszClassName="DialedTestTarget",
     )
     api.RegisterClassExW(ctypes.byref(definition))
     commands: queue.Queue = queue.Queue()
